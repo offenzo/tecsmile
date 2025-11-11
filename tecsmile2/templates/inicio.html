@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>TecSmile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>TecSmile</h1>
+    <div>
+      <nav class="menu">
+        <a href="{{ url_for('inicio') }}" class="botao">Home</a>
+        <a href="{{ url_for('agendamento') }}" class="botao">Agendamento</a>
+        <a href="{{ url_for('contato') }}" class="botao">Contato</a>
+        <a href="{{ url_for('perfil') }}" class="botao">Perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="bloco">
+      <h1>Bloco 0</h1>
+      Vamos começar por aqui 
+    </div>
+    <div class="bloco">
+      <h1>Bloco 1</h1>
+      Aqui colocaremos info sobre a TecSmile
+    </div>
+    <div class="bloco">
+      <h1>Bloco 2</h1>
+      Aqui daremos instruções
+    </div>
+  </main>
+
+  <footer>
+    <p></p>
+  </footer>
+
+  <img src="{{ url_for('static', filename='img/tranferir.jpg') }}" alt="" class="fundo">
+</body>
+</html>

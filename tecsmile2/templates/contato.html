@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecSmile - Contato</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>TecSmile</h1>
+        <div>
+            <nav class="menu">
+                <a href="{{ url_for('inicio') }}" class="botao">Home</a>
+                <a href="{{ url_for('agendamento') }}" class="botao">Agendamento</a>
+                <a href="{{ url_for('contato') }}" class="botao">Contato</a>
+                <a href="{{ url_for('perfil') }}" class="botao">Perfil</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="bloco">
+            <h2>Contato</h2>
+            <form action="{{ url_for('contato') }}" method="post">
+                <label for="email">Seu Email:</label><br>
+                <input type="email" name="email" id="email" placeholder="Digite seu email" required><br><br>
+
+                <label for="mensagem">Mensagem:</label><br>
+                <textarea name="mensagem" id="mensagem" placeholder="Digite sua mensagem aqui..." required></textarea><br><br>
+
+                <input type="submit" value="Enviar">
+            </form>
+
+            {% if mensagem %}
+                <p><strong>Mensagem enviada:</strong> {{ mensagem }}</p>
+            {% endif %}
+        </div>
+    </main>
+
+    <img src="{{ url_for('static', filename='img/transferir.jpg') }}" alt="" class="fundo">
+</body>
+</html>

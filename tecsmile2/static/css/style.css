@@ -1,0 +1,124 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* fonte e corpo */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  position: relative;
+  min-height: 100vh;
+  color: #222;
+}
+
+/* cabeçalho fixo */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: rgba(240, 248, 255, 0.9); /* aliceblue com transparência */
+  color: #090909;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+/* Menu de navegação */
+.menu {
+  display: flex;
+  gap: 10px;
+}
+
+.menu .botao {
+  background-color: #090909;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.menu .botao:hover {
+  background-color: #fff;
+  color: #090909;
+  transform: translateY(-3px);
+}
+
+main {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 120px; /* altura do header */
+  padding: 40px;
+}
+
+.bloco{
+  margin-bottom: 60px; /* separa cada bloco */
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* formulário */
+.form-container {
+  width: 320px;
+  padding: 30px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+  margin: 100px auto;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+#entrar {
+  background-color: #090909;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#entrar:hover {
+  background-color: #333;
+}
+
+/* fundo com overlay */
+.fundo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4); /* overlay escuro */
+  z-index: -1;
+}

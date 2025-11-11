@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil - TecSmile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Perfil</h1>
+    <nav class="menu">
+      <a href="{{ url_for('inicio') }}" class="botao">Home</a>
+      <a href="{{ url_for('agendamento') }}" class="botao">Agendamento</a>
+      <a href="{{ url_for('contato') }}" class="botao">Contato</a>
+      <a href="{{ url_for('perfil') }}" class="botao">Perfil</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="bloco">
+      <h2>Meus Agendamentos</h2>
+      <ul>
+        {% for nome, email, data, hora in agendamentos %}
+          <li>{{ nome }} - {{ email }} - {{ data }} às {{ hora }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

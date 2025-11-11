@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Agendamento - TecSmile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Agende seu horário</h1>
+    <nav class="menu">
+      <a href="{{ url_for('inicio') }}" class="botao">Home</a>
+      <a href="{{ url_for('agendamento') }}" class="botao">Agendamento</a>
+      <a href="{{ url_for('contato') }}" class="botao">Contato</a>
+      <a href="{{ url_for('perfil') }}" class="botao">Perfil</a>
+    </nav>
+  </header>
+
+  <form method="post" class="form-container">
+    <label for="nome">Nome:</label>
+    <input type="text" name="nome" required><br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" name="email" required><br><br>
+
+    <label for="data">Data:</label>
+    <input type="date" name="data" id="data" required><br><br>
+
+    <label for="hora">Hora:</label>
+    <select name="hora" id="hora" required></select><br><br>
+
+    <input type="submit" value="Agendar">
+  </form>
+
+  <script>
+    const horaSelect = document.getElementById('hora');
+    const dataInput = document.getElementById('data');
+    const ocupados = {{ ocupados | tojson | safe }};
+    const horarios = ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00'];
+
+    dataInput.addEventListener('change', () => {
+      const dataSelecionada = dataInput.value;
+      horaSelect.innerHTML = '';
+
+      horarios.forEach(hora => {
+        const option = document.createElement('option');
+        option.value = hora;
+        option.textContent = hora;
+
+        const indisponivel = ocupados.some(o => o[0] === dataSelecionada && o[1] === hora);
+        if (indisponivel) {
+          option.disabled = true;
+          option.textContent += ' (Indisponível)';
+        }
+
+        horaSelect.appendChild(option);
+      });
+    });
+  </script>
+</body>
+</html>
